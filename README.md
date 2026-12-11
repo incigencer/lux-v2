@@ -85,7 +85,7 @@ After changing the code, just click the reload (🔄) icon on the `chrome://exte
 2. Right-click → **Highlight** → pick a color (or press `Ctrl+Shift+H`; Mac: `Control+Shift+H`).
 3. To remove: select the text again → right-click → **Remove highlight** (or press `Ctrl+Z`; Mac: `⌘Z` to undo the last highlight).
 
-> If the shortcuts don't work, open the Help page from the Lux panel → **Troubleshooting**, or check `chrome://extensions/shortcuts`.
+> If a shortcut doesn't work, open **Help & shortcuts → Troubleshooting** from the Lux panel and select **Open shortcut settings**. To open the browser settings manually, go to `chrome://extensions/shortcuts` in Chrome, or go to `about:addons` → ⚙ → **Manage Extension Shortcuts** in Firefox.
 
 **On satquestionbank.org:**
 1. Open a question set (via Find Questions).
