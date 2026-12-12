@@ -32,25 +32,29 @@
       : "You're on Windows/Linux — the highlighted column is yours.";
   }
 
-  // Kısayol ayarları sayfasını aç
+  // The settings APIs may reject after the click; keep the fallback in the page.
   var btn = document.getElementById("open-shortcuts");
-  if (btn) {
-    btn.addEventListener("click", function () {
+  var status = document.getElementById("shortcuts-status");
+  if (btn && status) {
+    btn.addEventListener("click", async function () {
+      status.textContent = "";
       try {
-        if (IS_FIREFOX && chrome.commands && chrome.commands.openShortcutSettings) {
-          chrome.commands.openShortcutSettings();
-        } else if (!IS_FIREFOX) {
-          chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+        if (IS_FIREFOX) {
+          var commands = typeof browser !== "undefined" ? browser.commands : chrome.commands;
+          if (commands && commands.openShortcutSettings) {
+            await commands.openShortcutSettings();
+            return;
+          }
         } else {
-          alert("Open about:addons → ⚙ → Manage Extension Shortcuts.");
+          await chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+          return;
         }
       } catch (e) {
-        alert(
-          IS_FIREFOX
-            ? "Open about:addons → ⚙ → Manage Extension Shortcuts."
-            : "Open chrome://extensions/shortcuts in a new tab."
-        );
+        // Some browser configurations do not allow opening their settings here.
       }
+      status.textContent = IS_FIREFOX
+        ? "Open about:addons → ⚙ → Manage Extension Shortcuts."
+        : "Open chrome://extensions/shortcuts in a new tab.";
     });
   }
 })();
