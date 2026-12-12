@@ -38,14 +38,14 @@
     </label>
 
     <div class="colors">
-      <span class="label">Auto-highlight color</span>
-      <div class="swatches" id="swatches">
-        <button type="button" class="swatch" data-color="#ffff00" title="Yellow" style="background:#ffff00"></button>
-        <button type="button" class="swatch" data-color="#a8d8ff" title="Blue" style="background:#a8d8ff"></button>
-        <button type="button" class="swatch" data-color="#ffb3d9" title="Pink" style="background:#ffb3d9"></button>
-        <button type="button" class="swatch" data-color="#b3ffb3" title="Green" style="background:#b3ffb3"></button>
-        <button type="button" class="swatch" data-color="#ffd9a8" title="Orange" style="background:#ffd9a8"></button>
-        <button type="button" class="swatch" data-color="#e0b3ff" title="Purple" style="background:#e0b3ff"></button>
+      <span class="label" id="swatch-label">Auto-highlight color</span>
+      <div class="swatches" id="swatches" role="group" aria-labelledby="swatch-label">
+        <button type="button" class="swatch" data-color="#ffff00" title="Yellow" aria-label="Yellow" aria-pressed="false" style="background:#ffff00"></button>
+        <button type="button" class="swatch" data-color="#a8d8ff" title="Blue" aria-label="Blue" aria-pressed="false" style="background:#a8d8ff"></button>
+        <button type="button" class="swatch" data-color="#ffb3d9" title="Pink" aria-label="Pink" aria-pressed="false" style="background:#ffb3d9"></button>
+        <button type="button" class="swatch" data-color="#b3ffb3" title="Green" aria-label="Green" aria-pressed="false" style="background:#b3ffb3"></button>
+        <button type="button" class="swatch" data-color="#ffd9a8" title="Orange" aria-label="Orange" aria-pressed="false" style="background:#ffd9a8"></button>
+        <button type="button" class="swatch" data-color="#e0b3ff" title="Purple" aria-label="Purple" aria-pressed="false" style="background:#e0b3ff"></button>
       </div>
     </div>
   </section>

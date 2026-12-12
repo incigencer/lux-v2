@@ -15,7 +15,7 @@
 
   function markColor(color) {
     swatches.forEach(function (b) {
-      b.classList.toggle("is-selected", b.dataset.color === color);
+      b.setAttribute("aria-pressed", String(b.dataset.color === color));
     });
   }
 

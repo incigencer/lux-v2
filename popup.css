@@ -141,7 +141,11 @@ h1 {
 .swatch:hover {
   transform: scale(1.08);
 }
-.swatch.is-selected {
+.swatch:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.swatch[aria-pressed="true"] {
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blue);
 }
 
